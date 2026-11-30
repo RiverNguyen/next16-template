@@ -6,12 +6,12 @@ export default function metadataValues(res: any) {
   if (!res) {
     return {
       metadataBase: new URL(domain || ''),
-      title: 'Homes World',
-      description: 'Homes World',
+      title: 'Next.js 16 Template',
+      description: 'Next.js 16 Template',
       alternates: {
         canonical: './',
       },
-      author: 'Homes World',
+      author: 'Next.js 16 Template',
       robots: 'index, follow',
       schema: null,
     }
@@ -26,7 +26,7 @@ export default function metadataValues(res: any) {
       url: result.openGraph.image.url,
       width: result.openGraph.image.width ? Number(result.openGraph.image.width) : 1200,
       height: result.openGraph.image.height ? Number(result.openGraph.image.height) : 630,
-      alt: result.openGraph.image.alt || result.title || 'Homes World',
+      alt: result.openGraph.image.alt || result.title || 'Next.js 16 Template',
     })
   }
 
@@ -46,7 +46,7 @@ export default function metadataValues(res: any) {
       url: '/default.webp',
       width: 1200,
       height: 630,
-      alt: 'Homes World',
+      alt: 'Next.js 16 Template',
     })
   }
   if (twitterImages.length === 0) {
@@ -57,28 +57,28 @@ export default function metadataValues(res: any) {
 
   return {
     metadataBase: new URL(domain || ''),
-    title: result?.title || 'Homes World',
-    description: result?.description || 'Homes World',
+    title: result?.title || 'Next.js 16 Template',
+    description: result?.description || 'Next.js 16 Template',
     alternates: {
       canonical: './',
     },
-    author: 'Homes World',
+    author: 'Next.js 16 Template',
     robots: 'index, follow',
     schema: result?.schema || null, // <-- Truyền xuống component để render JSON-LD
     openGraph: {
-      title: result?.openGraph?.title || result?.title || 'Homes World',
-      description: result?.openGraph?.description || result?.description || 'Homes World',
+      title: result?.openGraph?.title || result?.title || 'Next.js 16 Template',
+      description: result?.openGraph?.description || result?.description || 'Next.js 16 Template',
       url: './',
-      siteName: result?.openGraph?.siteName || 'Homes World',
+      siteName: result?.openGraph?.siteName || 'Next.js 16 Template',
       images: ogImages,
       locale: result?.openGraph?.locale,
       type: result?.openGraph?.type,
     },
     twitter: {
       card: result?.twitter?.card || 'summary_large_image',
-      title: result?.twitter?.title || result?.title || 'Homes World',
-      description: result?.twitter?.description || result?.description || 'Homes World',
-      creator: 'Homes World',
+      title: result?.twitter?.title || result?.title || 'Next.js 16 Template',
+      description: result?.twitter?.description || result?.description || 'Next.js 16 Template',
+      creator: 'Next.js 16 Template',
       images: twitterImages,
       label1: result?.twitter?.label1,
       data1: result?.twitter?.data1,

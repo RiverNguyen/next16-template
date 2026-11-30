@@ -13,10 +13,16 @@ type DocsNavProps = {
 export function DocsNav({ active, overviewLabel, howLabel }: DocsNavProps) {
   return (
     <nav className='flex items-center gap-1 border-b border-border pb-4'>
-      <DocsNavLink href={ROUTES.home} active={active === 'overview'}>
+      <DocsNavLink
+        href={ROUTES.home}
+        active={active === 'overview'}
+      >
         {overviewLabel}
       </DocsNavLink>
-      <DocsNavLink href={ROUTES.about} active={active === 'how'}>
+      <DocsNavLink
+        href={ROUTES.about}
+        active={active === 'how'}
+      >
         {howLabel}
       </DocsNavLink>
     </nav>
@@ -37,9 +43,7 @@ function DocsNavLink({
       href={href}
       className={cn(
         'rounded-md px-3 py-1.5 text-sm transition-colors',
-        active
-          ? 'bg-foreground text-background'
-          : 'text-muted-foreground hover:text-foreground',
+        active ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
       )}
     >
       {children}
@@ -63,13 +67,9 @@ export function DocsShell({
   return (
     <main className='mx-auto min-h-screen max-w-3xl px-6 py-12 sm:py-16'>
       <div className='mb-10 space-y-4'>
-        <p className='font-mono text-xs tracking-wide text-muted-foreground uppercase'>
-          {eyebrow}
-        </p>
+        <p className='font-mono text-xs tracking-wide text-muted-foreground uppercase'>{eyebrow}</p>
         <h1 className='text-3xl font-semibold tracking-tight sm:text-4xl'>{title}</h1>
-        <p className='max-w-2xl text-base leading-relaxed text-muted-foreground'>
-          {description}
-        </p>
+        <p className='max-w-2xl text-base leading-relaxed text-muted-foreground'>{description}</p>
         {nav}
       </div>
       <div className='space-y-12'>{children}</div>
@@ -77,13 +77,7 @@ export function DocsShell({
   )
 }
 
-export function DocsSection({
-  title,
-  children,
-}: {
-  title: string
-  children: ReactNode
-}) {
+export function DocsSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className='space-y-4'>
       <h2 className='text-lg font-semibold tracking-tight'>{title}</h2>

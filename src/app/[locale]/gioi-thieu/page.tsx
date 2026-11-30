@@ -2,12 +2,7 @@ import { useTranslations } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { use } from 'react'
 
-import {
-  CodePath,
-  DocsNav,
-  DocsSection,
-  DocsShell,
-} from '@/components/site/docs/docs-ui'
+import { CodePath, DocsNav, DocsSection, DocsShell } from '@/components/site/docs/docs-ui'
 import { DATA_FLOW, FLOW_STEPS } from '@/content/template-docs'
 
 type Props = {

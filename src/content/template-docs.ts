@@ -5,8 +5,8 @@ export const STACK = [
   'Tailwind 4',
   'shadcn/ui',
   'next-intl',
-  'TanStack Query',
   'nuqs',
+  'Zod',
   'GSAP',
 ] as const
 

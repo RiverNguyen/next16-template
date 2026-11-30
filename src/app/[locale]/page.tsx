@@ -2,12 +2,7 @@ import { useTranslations } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { use } from 'react'
 
-import {
-  CodePath,
-  DocsNav,
-  DocsSection,
-  DocsShell,
-} from '@/components/site/docs/docs-ui'
+import { CodePath, DocsNav, DocsSection, DocsShell } from '@/components/site/docs/docs-ui'
 import { FOLDERS, STACK } from '@/content/template-docs'
 
 type Props = {
@@ -56,9 +51,7 @@ export default function HomePage({ params }: Props) {
               className='grid gap-1 px-4 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4'
             >
               <CodePath>{folder.path}</CodePath>
-              <span className='text-sm text-muted-foreground'>
-                {tFolders(folder.purposeKey)}
-              </span>
+              <span className='text-sm text-muted-foreground'>{tFolders(folder.purposeKey)}</span>
             </li>
           ))}
         </ul>

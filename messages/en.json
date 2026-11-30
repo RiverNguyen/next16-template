@@ -42,7 +42,7 @@
     "requestIntro": "Every URL passes through these layers before the page renders.",
     "flow": {
       "proxy": "Resolve locale, rewrite pathnames (/gioi-thieu ↔ /about).",
-      "rootLayout": "Fonts, globals.css, QueryProvider, NuqsAdapter.",
+      "rootLayout": "Locale html lang, fonts, globals.css, NuqsAdapter, LenisProvider.",
       "localeLayout": "Validate locale, setRequestLocale, NextIntlClientProvider + messages.",
       "page": "Render the matching page (or [...rest] → notFound)."
     },
@@ -57,13 +57,13 @@
       "configs": "ENV (DOMAIN/CMS/API), ENDPOINTS, ROUTES.",
       "fetches": "fetchData() hits ENV.CMS + ENV.API + endpoint; Rank Math / CF7 helpers are separate.",
       "services": "e.g. tourService wraps an endpoint and returns data to the page.",
-      "consume": "Server Components await the service, or Clients use TanStack Query."
+      "consume": "Server Components await the service; Clients can fetch in effects or server actions."
     },
     "dataExampleBefore": "Example:",
     "dataExampleAfter": "→ fetchData → WordPress REST.",
     "providersTitle": "Providers",
-    "providers1": "QueryProvider (root): client cache, staleTime 60s, DevTools.",
-    "providers2": "NuqsAdapter (root): type-safe URL search params.",
+    "providers1": "NuqsAdapter (root): type-safe URL search params.",
+    "providers2": "LenisProvider (root): smooth scrolling.",
     "providers3": "Drawer/Sheet providers: controlled wrappers — mount when needed, not globally.",
     "addPageTitle": "Add a new page",
     "add1": "Create src/app/[locale]/your-page/page.tsx with setRequestLocale + useTranslations.",

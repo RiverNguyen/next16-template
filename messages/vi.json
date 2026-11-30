@@ -42,7 +42,7 @@
     "requestIntro": "Mỗi URL đi qua các lớp sau trước khi render page.",
     "flow": {
       "proxy": "Resolve locale, rewrite pathname (/gioi-thieu ↔ /about).",
-      "rootLayout": "Fonts, globals.css, QueryProvider, NuqsAdapter.",
+      "rootLayout": "html lang theo locale, fonts, globals.css, NuqsAdapter, LenisProvider.",
       "localeLayout": "Validate locale, setRequestLocale, NextIntlClientProvider + messages.",
       "page": "Render page tương ứng (hoặc [...rest] → notFound)."
     },
@@ -57,13 +57,13 @@
       "configs": "ENV (DOMAIN/CMS/API), ENDPOINTS, ROUTES.",
       "fetches": "fetchData() gọi ENV.CMS + ENV.API + endpoint; Rank Math / CF7 helpers riêng.",
       "services": "Ví dụ tourService bọc endpoint và trả data cho page.",
-      "consume": "Server Component await service, hoặc Client dùng TanStack Query."
+      "consume": "Server Component await service; Client có thể fetch trong effect hoặc server actions."
     },
     "dataExampleBefore": "Ví dụ:",
     "dataExampleAfter": "→ fetchData → WordPress REST.",
     "providersTitle": "Providers",
-    "providers1": "QueryProvider (root): cache client, staleTime 60s, DevTools.",
-    "providers2": "NuqsAdapter (root): URL search params type-safe.",
+    "providers1": "NuqsAdapter (root): URL search params type-safe.",
+    "providers2": "LenisProvider (root): smooth scrolling.",
     "providers3": "Drawer/Sheet providers: wrapper controlled, gắn khi cần — không mount global.",
     "addPageTitle": "Thêm page mới",
     "add1": "Tạo src/app/[locale]/ten-trang/page.tsx với setRequestLocale + useTranslations.",

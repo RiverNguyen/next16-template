@@ -1,42 +1,33 @@
 import type { Metadata } from 'next'
-import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
-import { NuqsAdapter } from 'nuqs/adapters/next/app'
+import type { ReactNode } from 'react'
 
-import { LenisProvider } from '@/components/providers/lenis-provider'
-import { QueryProvider } from '@/components/providers/query-provider'
-import '@/styles/globals.css'
-
-const ibmPlexSans = IBM_Plex_Sans({
-  variable: '--font-ibm-plex-sans',
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-})
-
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: '--font-ibm-plex-mono',
-  subsets: ['latin'],
-  weight: ['400', '500'],
-})
+import { env } from '@/configs/env'
 
 export const metadata: Metadata = {
-  title: 'Next.js 16 Template Docs',
+  metadataBase: new URL(env.NEXT_PUBLIC_DOMAIN),
+  title: {
+    default: 'Next.js 16 Template Docs',
+    template: '%s · Next.js 16 Template',
+  },
   description: 'Source overview and how this Next.js 16 template works.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Next.js 16 Template',
+    title: 'Next.js 16 Template Docs',
+    description: 'Source overview and how this Next.js 16 template works.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Next.js 16 Template Docs',
+    description: 'Source overview and how this Next.js 16 template works.',
+  },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  return (
-    <html lang='en'>
-      <body className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} font-sans antialiased`}>
-        <QueryProvider>
-          <NuqsAdapter>
-            <LenisProvider>{children}</LenisProvider>
-          </NuqsAdapter>
-        </QueryProvider>
-      </body>
-    </html>
-  )
+type Props = {
+  children: ReactNode
+}
+
+/** Required root layout — html/body live in `[locale]/layout` for correct `lang`. */
+export default function RootLayout({ children }: Props) {
+  return children
 }
