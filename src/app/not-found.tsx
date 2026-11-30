@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-export default function RootNotFound() {
+export default function NotFound() {
   return (
     <main className='flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center'>
       <p className='text-sm font-medium tracking-wide text-muted-foreground'>404</p>

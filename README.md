@@ -2,7 +2,7 @@
 
 Tài liệu cấu trúc và cách dùng **Next.js 16 Template**.
 
-Đọc kèm [README.md](./README.md) (setup / env / scripts). Docs UI trong app: `/` (tổng quan) · `/gioi-thieu` (cách hoạt động).
+Docs UI trong app: `/` (overview) · `/about` (how it works).
 
 ---
 
@@ -12,7 +12,6 @@ Tài liệu cấu trúc và cách dùng **Next.js 16 Template**.
 | ------- | ----------------------------------------------- |
 | Core    | Next.js 16 (App Router), React 19, TypeScript   |
 | Style   | Tailwind CSS 4, shadcn/ui, IBM Plex Sans / Mono |
-| i18n    | next-intl (`vi` mặc định, `en`)                 |
 | Data    | nuqs, Zod (+ `@t3-oss/env-nextjs`)              |
 | Scroll  | Lenis, GSAP                                     |
 | Forms   | react-hook-form + zod                           |
@@ -29,15 +28,14 @@ Package manager: **pnpm**. Alias: `@/*` → `src/*`.
 src/
   app/                      # App Router
     layout.tsx              # Root: fonts, nuqs, Lenis
-    not-found.tsx           # 404 ngoài locale
+    page.tsx                # Home (docs overview)
+    about/page.tsx          # How it works
+    loading.tsx             # Route loading UI
+    error.tsx               # Error boundary
+    not-found.tsx           # 404
     global-error.tsx        # Crash boundary (có html/body riêng)
-    [locale]/
-      layout.tsx            # Validate locale + NextIntlClientProvider
-      page.tsx              # Trang chủ (docs overview)
-      gioi-thieu/page.tsx   # Giới thiệu (how it works)
-      error.tsx             # Error boundary theo locale
-      not-found.tsx         # 404 theo locale
-      [...rest]/page.tsx    # Catch-all → notFound()
+    opengraph-image.tsx     # OG image
+    robots.ts / sitemap.ts
   components/
     ui/                     # shadcn primitives
     providers/              # Lenis, Drawer, Sheet
@@ -45,16 +43,11 @@ src/
   configs/                  # env, endpoints, routes
   fetches/                  # HTTP CMS / Rank Math / CF7
   services/                 # Domain wrappers (vd. tour)
-  i18n/                     # routing, request, navigation
   hooks/                    # Shared hooks
   lib/                      # cn, …
   utils/                    # scroll, metadata, parse Rank Math
   styles/globals.css        # Theme tokens
   content/                  # Data tĩnh cho docs
-  proxy.ts                  # next-intl middleware (Next 16)
-messages/
-  vi.json
-  en.json
 ```
 
 ---
@@ -63,134 +56,50 @@ messages/
 
 ```text
 Request
-  → src/proxy.ts                 # locale + pathname rewrite
   → src/app/layout.tsx           # NuqsAdapter → LenisProvider
-  → src/app/[locale]/layout.tsx  # setRequestLocale + messages
   → page.tsx
 ```
 
-- Locale không hợp lệ → `notFound()`
-- Route không tồn tại → `[...rest]` gọi `notFound()` → `[locale]/not-found.tsx`
-
 ---
 
-## 4. i18n & routing
-
-Cấu hình: `src/i18n/routing.ts`
-
-|           |                                        |
-| --------- | -------------------------------------- |
-| Locales   | `vi`, `en`                             |
-| Default   | `vi`                                   |
-| Prefix    | `as-needed` → `/` = vi, `/en/...` = en |
-| Pathnames | `/gioi-thieu` (vi) ↔ `/about` (en)     |
-
-### Link nội bộ
-
-Luôn dùng API từ `@/i18n/navigation` (không dùng `next/link` thuần):
+## 4. Routing
 
 ```tsx
-import { Link } from '@/i18n/navigation'
+import Link from 'next/link'
 import ROUTES from '@/configs/routes'
 
 <Link href={ROUTES.home}>Home</Link>
 <Link href={ROUTES.about}>About</Link>
 ```
 
-`ROUTES` dùng **internal pathname** (`/gioi-thieu`), next-intl tự map URL public theo locale.
-
-### Messages
-
-- File: `messages/vi.json`, `messages/en.json`
-- Load: `src/i18n/request.ts`
-- Trong page: `useTranslations('Namespace')`
-
-**Lưu ý ICU:** không viết `{CMS}` / `{locale}` trong string dịch nếu không truyền biến — next-intl sẽ coi đó là placeholder.
+| Path     | Page         |
+| -------- | ------------ |
+| `/`      | Overview     |
+| `/about` | How it works |
 
 ---
 
 ## 5. Thêm page mới
 
-1. Tạo file:
-
-```text
-src/app/[locale]/ten-trang/page.tsx
-```
-
-2. Skeleton:
-
-```tsx
-import { useTranslations } from 'next-intl'
-import { setRequestLocale } from 'next-intl/server'
-import { use } from 'react'
-
-type Props = { params: Promise<{ locale: string }> }
-
-export default function ExamplePage({ params }: Props) {
-  const { locale } = use(params)
-  setRequestLocale(locale)
-
-  const t = useTranslations('ExamplePage')
-  return <h1>{t('title')}</h1>
-}
-```
-
-3. Thêm pathname trong `src/i18n/routing.ts` (nếu URL khác nhau theo ngôn ngữ):
-
-```ts
-pathnames: {
-  '/': '/',
-  '/gioi-thieu': { vi: '/gioi-thieu', en: '/about' },
-  '/ten-trang': { vi: '/ten-trang', en: '/example' },
-},
-```
-
-4. Thêm `ROUTES` nếu cần:
-
-```ts
-// src/configs/routes.ts
-const ROUTES = {
-  home: '/',
-  about: '/gioi-thieu',
-  example: '/ten-trang',
-} as const
-```
-
-5. Thêm copy vào `messages/vi.json` và `messages/en.json`.
+1. Tạo `src/app/ten-trang/page.tsx`
+2. Thêm key vào `src/configs/routes.ts` nếu cần
+3. Link bằng `next/link` + `ROUTES`
 
 ---
 
-## 6. Data layer
+## 6. Data layer (CMS)
 
 ```text
-configs/  →  fetches/  →  services/  →  page / component
+configs/env.ts → configs/endpoints.ts → fetches/fetchData.ts → services/*
 ```
 
-| Tầng                   | Vai trò                       | Ví dụ                    |
-| ---------------------- | ----------------------------- | ------------------------ |
-| `configs/env.ts`       | `DOMAIN`, `CMS`, `API` từ env | `ENV.CMS`                |
-| `configs/endpoints.ts` | Path API                      | `ENDPOINTS.tour.list`    |
-| `fetches/fetchData.ts` | `fetch(CMS + API + endpoint)` | GET/POST generic         |
-| `services/*`           | Bọc domain                    | `tourService.getTours()` |
-
-### Gọi trên Server Component
+Env: copy `.env.example` → `.env.local`. Typed bằng `@t3-oss/env-nextjs` + Zod trong `src/configs/env.ts`.
 
 ```tsx
 import tourService from '@/services/tour'
 
 const tours = await tourService.getTours()
 ```
-
-### URL state (nuqs)
-
-```tsx
-'use client'
-import { useQueryState } from 'nuqs'
-
-const [q, setQ] = useQueryState('q')
-```
-
-`NuqsAdapter` đã wrap trong root layout.
 
 ---
 
@@ -202,67 +111,23 @@ const [q, setQ] = useQueryState('q')
 | Lenis          | `components/providers/lenis-provider.tsx`   | root layout   |
 | Drawer / Sheet | `drawer-provider.tsx`, `sheet-provider.tsx` | mount khi cần |
 
-### Lenis
+---
 
-```tsx
-'use client'
-import { useLenis } from 'lenis/react'
+## 8. Scripts
 
-const lenis = useLenis()
-// lenis?.scrollTo(0)
-```
+| Script                        | Việc                                                 |
+| ----------------------------- | ---------------------------------------------------- |
+| `pnpm dev`                    | Dev server                                           |
+| `pnpm build`                  | lint:fix → format → typecheck → test → analyze build |
+| `pnpm analyze`                | Bundle analyzer only                                 |
+| `pnpm test` / `pnpm test:e2e` | Vitest / Playwright                                  |
+| `pnpm ci`                     | Check-only + build + e2e                             |
 
 ---
 
-## 8. UI (shadcn)
+## 9. Convention nhanh
 
-- Components: `src/components/ui/*`
-- Utility class merge: `import { cn } from '@/lib/utils'`
-- Thêm component: dùng CLI shadcn theo `components.json`
-
-Section theo site: đặt ở `src/components/site/`.
-
----
-
-## 9. SEO / CMS helpers
-
-| File                             | Mục đích              |
-| -------------------------------- | --------------------- |
-| `fetches/getMetaDataRankMath.ts` | Lấy head Rank Math    |
-| `utils/parseRankMathHead.ts`     | Parse HTML head       |
-| `utils/metadataValues.ts`        | Map metadata          |
-| `fetches/cf7Request.ts`          | Submit Contact Form 7 |
-
-Env: copy `.env.example` → `.env.local`. Typed bằng `@t3-oss/env-nextjs` + Zod trong `src/configs/env.ts`.
-
----
-
-## 10. Error & 404
-
-| File                     | Khi nào                      |
-| ------------------------ | ---------------------------- |
-| `[locale]/not-found.tsx` | `notFound()` trong locale    |
-| `app/not-found.tsx`      | 404 ngoài locale tree        |
-| `[locale]/error.tsx`     | Runtime error trong locale   |
-| `app/global-error.tsx`   | Lỗi root (thay cả html/body) |
-
----
-
-## 11. Convention nhanh
-
-1. Page mới luôn nằm trong `app/[locale]/…`
-2. `setRequestLocale(locale)` trước khi dùng next-intl trên server
-3. Navigate bằng `@/i18n/navigation` + internal pathname
-4. Không để `{variable}` trong JSON messages nếu không truyền giá trị
-5. Fetch CMS qua `services` → `fetches`, không hardcode URL trong page
-6. Client-only (Lenis, nuqs) → `'use client'`
-7. Scripts: `pnpm test` (Vitest), `pnpm test:e2e` (Playwright, cần `pnpm build` trước), `pnpm ci`
-
----
-
-## 12. URL tham chiếu
-
-| Locale | Home  | Giới thiệu    |
-| ------ | ----- | ------------- |
-| vi     | `/`   | `/gioi-thieu` |
-| en     | `/en` | `/en/about`   |
+1. Page mới nằm trong `app/…`
+2. Navigate bằng `next/link` + `ROUTES`
+3. Fetch CMS qua `services` → `fetches`, không hardcode URL trong page
+4. Client-only (Lenis, nuqs) → `'use client'`

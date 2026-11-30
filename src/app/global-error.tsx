@@ -13,7 +13,7 @@ export default function GlobalError({ error, reset }: Props) {
   }, [error])
 
   return (
-    <html lang='vi'>
+    <html lang='en'>
       <body className='antialiased'>
         <main
           style={{

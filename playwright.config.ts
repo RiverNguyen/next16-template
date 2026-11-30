@@ -15,7 +15,6 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    // Prefer standalone output; bind hostname localhost so next-intl rewrites stay consistent.
     command: 'node server.js',
     cwd: '.next/standalone',
     url: baseURL,

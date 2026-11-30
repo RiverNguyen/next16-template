@@ -1,4 +1,4 @@
-export default function LocaleLoading() {
+export default function Loading() {
   return (
     <main className='mx-auto flex min-h-[60vh] w-full max-w-3xl flex-col gap-6 px-6 py-16'>
       <div className='h-3 w-24 animate-pulse rounded bg-muted' />

@@ -1,7 +1,7 @@
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import ROUTES from '@/configs/routes'
-import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
 type DocsNavProps = {

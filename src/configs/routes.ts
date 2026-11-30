@@ -1,6 +1,6 @@
 const ROUTES = {
   home: '/',
-  about: '/gioi-thieu',
+  about: '/about',
 } as const
 
 export default ROUTES
